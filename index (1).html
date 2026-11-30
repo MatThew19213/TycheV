@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tyche V – Mov sau verde?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f4fb;--surface:#ffffff;--ink:#1d1a2b;--muted:#5d5873;--line:#ddd7ec;
+  --mov:#5b2a9e;--mov-soft:#ece3fa;--verde:#17895c;--verde-soft:#dff3ea;--gold:#c9921b;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15121f;--surface:#1f1a2e;--ink:#f1eefb;--muted:#a9a3c0;--line:#352e4b;
+  --mov:#b693f2;--mov-soft:#2b2044;--verde:#4fd19c;--verde-soft:#14332a;--gold:#e8b94a;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#15121f;--surface:#1f1a2e;--ink:#f1eefb;--muted:#a9a3c0;--line:#352e4b;
+  --mov:#b693f2;--mov-soft:#2b2044;--verde:#4fd19c;--verde-soft:#14332a;--gold:#e8b94a;color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:var(--head);font-weight:800;font-size:1.15rem;margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.hero{padding:56px 0 72px;background:linear-gradient(100deg,var(--mov-soft) 50%,var(--verde-soft) 50%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero p.lead{font-size:1.2rem}
+.mov{color:var(--mov)}.verde{color:var(--verde)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.demo .meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.demo h3{font-size:1.15rem;margin-bottom:.8em}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.m{border-color:var(--mov);background:var(--mov-soft)}.opt.v{border-color:var(--verde);background:var(--verde-soft)}
+.opt[disabled]{cursor:default}
+.fb{min-height:3.2em;font-size:.95rem;color:var(--muted)}
+.btn{font:600 1rem var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;cursor:pointer}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:12px 0}
+.bar i{display:block;transition:width .4s}
+.bar .bm{background:var(--mov)}.bar .bv{background:var(--verde)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tyche{border-left:4px solid var(--gold);padding-left:20px;font-size:1.15rem;max-width:62ch}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps time{font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--gold)}
+.steps b{display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+.field small{display:block;color:var(--muted);font-weight:400;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--mov)}
+.num{width:100%;font:inherit;padding:9px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.res .big{font-family:var(--head);font-weight:800;font-size:2.6rem;line-height:1}
+.res dl{margin:16px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;text-align:right}
+.save{margin-top:18px;padding:14px;border-radius:10px;background:var(--verde-soft)}
+.save b{color:var(--verde)}
+.don{max-width:520px;border-top:4px solid var(--gold)}
+.dl{color:var(--muted);font-size:.9rem}
+.dv{font-family:var(--head);font-weight:800;font-size:1.3rem;margin-bottom:14px;word-break:break-all;user-select:all}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (max-width:760px){
+  .hero{background:linear-gradient(180deg,var(--mov-soft) 50%,var(--verde-soft) 50%)}
+  .hero .grid,.two,.three,.calc{grid-template-columns:1fr}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Tyche V</b><a href="#idee">Ideea</a><a href="#activitate">Activitatea</a><a href="#calculator">Calculator</a><a href="#donatie">Donație</a></div></nav>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="lead" style="margin-bottom:.5em">Proiectul echipei Tyche V</p>
+      <h1><span class="mov">Mov</span> sau <span class="verde">verde</span>?</h1>
+      <p class="lead">Cheltuielile impulsive, abonamentele și jocurile nu sunt un defect de caracter. Sunt decizii luate într-o clipă, iar clipa se poate învăța să fie încetinită.</p>
+      <a class="btn" style="text-decoration:none;display:inline-block" href="#calculator">Calculează-ți cheltuielile</a>
+    </div>
+    <div class="card demo" id="demo" aria-live="polite">
+      <div class="meta"><span id="dnum"></span><span>Alege ce ai face tu</span></div>
+      <h3 id="dq"></h3>
+      <div id="dopts"></div>
+      <div class="fb" id="dfb">Apasă pe varianta care ți se potrivește în momentul acela.</div>
+      <div class="bar" aria-hidden="true"><i class="bm" id="bm"></i><i class="bv" id="bv"></i></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span id="dscore" style="font-size:.9rem;color:var(--muted)"></span>
+        <button class="btn" id="dnext" hidden>Următorul</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="idee">
+  <div class="wrap">
+    <h2>De ce cumpărăm impulsiv?</h2>
+    <p>Cumpărăturile impulsive rareori au legătură cu obiectul în sine. De cele mai multe ori cumpărăm o stare: oboseală, stres sau plictiseală. Creierul caută o recompensă rapidă, iar un clic pe „cumpără” o oferă în două secunde.</p>
+    <p>La aceeași concluzie am ajuns discutând cu elevi din liceul nostru. Mulți au povestit că abonamentele uitate și microtranzacțiile din jocuri nu par mari separat, dar se adună.</p>
+    <div class="tyche">
+      <p><b>Tyche</b> era zeița sorții în mitologia greacă (Fortuna la romani). O puteai prinde de moment când trecea prin fața ta, dar ceafa îi era netedă și de neprins. Cumpărăturile impulsive sunt o încercare modernă de a o prinde pe Tyche.</p>
+    </div>
+    <div class="three" style="margin-top:36px">
+      <div class="card"><h3>Cheltuieli impulsive</h3><p>Ofertă „doar azi”, ultimul produs în stoc, o recompensă după o zi proastă.</p></div>
+      <div class="card"><h3>Abonamente</h3><p>Perioada de probă gratuită care se transformă în plată lunară și rămâne uitată.</p></div>
+      <div class="card"><h3>Jocuri</h3><p>Skinuri, pase de sezon și monede virtuale: sume mici, repetate des.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="activitate" style="background:var(--surface)">
+  <div class="wrap">
+    <h2>Cum arată o activitate de 50 de minute</h2>
+    <p>Nu ținem o prelegere. Metoda este învățarea prin acțiune: elevii decid, ridică un cartonaș și își explică alegerea. Scopul nu este să devină specialiști în educație financiară, ci stăpânii propriilor dorințe.</p>
+    <ol class="steps">
+      <li><time>10 min</time><div><b>Cadrul simbolic și două întrebări</b>Povestim despre Tyche, apoi întrebăm cui i s-a întâmplat luna trecută să cumpere ceva pentru că era ofertă și cine a luat ceva doar ca să schimbe o zi proastă.</div></li>
+      <li><time>30 min</time><div><b>O zi de liceu, scenariu cu scenariu</b>Fiecare elev are un cartonaș <span class="mov"><b style="display:inline">mov</b></span> (impulsiv) și unul <span class="verde"><b style="display:inline">verde</b></span> (chibzuit). Pentru fiecare situație alege varianta potrivită și ridică culoarea corespunzătoare. Un asistent notează scorul după fiecare rundă, iar 2–3 elevi își justifică alegerea. Nu există răspunsuri greșite.</div></li>
+      <li><time>10 min</time><div><b>Tabloul final și discuția</b>Comparăm distribuția finală cu startul 50–50. Ce v-a făcut să schimbați culoarea? Ați ales impulsiv și v-ați oprit la timp? Ce înseamnă să fii cumpătat?</div></li>
+    </ol>
+    <div class="card" style="margin-top:20px;background:var(--mov-soft)"><b>Cartonașul nu e o medalie permanentă.</b> Este un indicator al deciziei din acel moment. Impulsivitatea e o reacție la context, stare și ocazie.</div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <h2>Calculatorul Tyche</h2>
+    <p>Cât te costă, de fapt, „sumele mici”? Completează orientativ ce cheltui într-o lună obișnuită. Nimic nu se salvează și nu se trimite nicăieri.</p>
+    <div class="calc">
+      <div class="card">
+        <div class="field"><label for="i1">Cheltuieli neplanificate pe săptămână <span id="o1"></span></label><small>Gustări, haine, gadgeturi, comenzi online</small><input type="range" id="i1" min="0" max="300" step="5" value="40"></div>
+        <div class="field"><label for="i2">Abonamente pe lună <span id="o2"></span></label><small>Streaming, muzică, aplicații, abonamente de jocuri</small><input type="range" id="i2" min="0" max="200" step="5" value="45"></div>
+        <div class="field"><label for="i3">Jocuri și microtranzacții pe lună <span id="o3"></span></label><small>Skinuri, monede, pase de sezon</small><input type="range" id="i3" min="0" max="300" step="5" value="30"></div>
+        <div class="field" style="margin-bottom:0"><label for="i4">Cât ai vrea să reduci? <span id="o4"></span></label><input type="range" id="i4" min="0" max="100" step="5" value="30"></div>
+      </div>
+      <div class="card res" aria-live="polite">
+        <div>Total pe lună</div>
+        <div class="big" id="rm">0 lei</div>
+        <dl>
+          <dt>Impulsive</dt><dd id="r1"></dd>
+          <dt>Abonamente</dt><dd id="r2"></dd>
+          <dt>Jocuri</dt><dd id="r3"></dd>
+          <dt>Pe an</dt><dd id="ry"></dd>
+          <dt>În 5 ani</dt><dd id="r5"></dd>
+        </dl>
+        <div class="save" id="save"></div>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:var(--muted)">Calcul simplu, fără dobânzi sau inflație. Sumele sunt estimări introduse de tine.</p>
+  </div>
+</section>
+
+<section id="donatie" style="background:var(--surface)">
+  <div class="wrap">
+    <h2>Susține proiectul</h2>
+    <p>Dacă ți-a plăcut proiectul nostru și vrei să sprijini proiectul, poți face o donație, oricât de mică. Îți mulțumim!</p>
+    <div class="card don">
+      <div class="dl">Titular cont</div>
+      <div class="dv">Matei Madalin</div>
+      <div class="dl">IBAN</div>
+      <div class="dv" id="iban">RO26BACX0000002743100000</div>
+      <button class="btn" id="copy" type="button">Copiază IBAN-ul</button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Proiectul echipei Tyche V · „Caravana zeiței Tyche – achiziția ca simplă întâmplare”</div></footer>
+
+<script>
+const S=[
+ {q:"Ești în pauză, obosit după un test. În aplicația de livrări vezi o ofertă „doar azi”: meniu cu reducere.",o:[["Comand acum, e ofertă și merit o recompensă.","m"],["Mănânc ce am în ghiozdan și mă gândesc la seară.","v"],["Salvez oferta și decid după ore.","v"]]},
+ {q:"Perioada de probă gratuită a unei aplicații se termină mâine și urmează să se ia bani de pe card.",o:[["O las, poate o folosesc.","m"],["O anulez acum și îmi pun o notificare.","v"],["Îmi dau seama dacă am folosit-o măcar o dată luna asta.","v"]]},
+ {q:"Prietenii cumpără un skin nou în jocul preferat. Mai sunt 2 ore până dispare din magazin.",o:[["Îl iau și eu, să nu rămân pe dinafară.","m"],["Aștept până mâine. Dacă îl vreau tot, îl iau din banii puși deoparte.","v"],["Mă uit cât am cheltuit deja pe joc luna asta.","v"]]},
+ {q:"Ai avut o zi proastă și treci pe lângă un magazin cu haine la reducere.",o:[["Intru „doar să mă uit” și plec cu ceva.","m"],["Mă plimb o oră, apoi mă duc acasă.","v"],["Intru, dar nu cumpăr nimic azi.","v"]]}
+];
+let i=0,m=0,v=0,done=false;
+const $=id=>document.getElementById(id);
+function render(){
+  done=false;const s=S[i];
+  $("dnum").textContent="Situația "+(i+1)+" din "+S.length;
+  $("dq").textContent=s.q;
+  $("dopts").innerHTML="";
+  s.o.forEach(([t,c])=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=()=>pick(b,c);$("dopts").appendChild(b);
+  });
+  $("dfb").textContent="Apasă pe varianta care ți se potrivește în momentul acela.";
+  $("dnext").hidden=true;upd();
+}
+function pick(b,c){
+  if(done)return;done=true;
+  c==="m"?m++:v++;
+  b.classList.add(c);
+  [...$("dopts").children].forEach(x=>x.disabled=true);
+  $("dfb").textContent=c==="m"?"Cartonaș mov. O decizie de moment, fără judecată. Întrebarea e ce o declanșează.":"Cartonaș verde. Ai creat o pauză între dorință și achiziție.";
+  const last=i===S.length-1;
+  $("dnext").textContent=last?"Reia de la început":"Următorul";$("dnext").hidden=false;upd();
+}
+function upd(){
+  const t=m+v;
+  $("bm").style.width=(t?m/t*100:50)+"%";$("bv").style.width=(t?v/t*100:50)+"%";
+  $("dscore").textContent=t?"Mov "+m+" · Verde "+v:"Start: 50–50";
+}
+$("dnext").onclick=()=>{if(i===S.length-1){i=0;m=0;v=0}else i++;render()};
+render();
+
+const fmt=n=>Math.round(n).toLocaleString("ro-RO")+" lei";
+function calc(){
+  const a=+$("i1").value,b=+$("i2").value,c=+$("i3").value,r=+$("i4").value;
+  $("o1").textContent=a+" lei";$("o2").textContent=b+" lei";$("o3").textContent=c+" lei";$("o4").textContent=r+"%";
+  const w=a*52/12,tot=w+b+c;
+  $("rm").textContent=fmt(tot);
+  $("r1").textContent=fmt(w)+" / lună";$("r2").textContent=fmt(b)+" / lună";$("r3").textContent=fmt(c)+" / lună";
+  $("ry").textContent=fmt(tot*12);$("r5").textContent=fmt(tot*60);
+  const s=tot*r/100;
+  $("save").innerHTML=r===0?"Mută cursorul „Cât ai vrea să reduci?” ca să vezi ce ai economisi.":"Dacă reduci cu <b>"+r+"%</b>, păstrezi <b>"+fmt(s)+"</b> pe lună, adică <b>"+fmt(s*12)+"</b> într-un an și <b>"+fmt(s*60)+"</b> în 5 ani.";
+}
+["i1","i2","i3","i4"].forEach(id=>$(id).addEventListener("input",calc));calc();
+$("copy").onclick=async()=>{
+  const b=$("copy"),t=$("iban").textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent="Copiat!"}
+  catch(e){const r=document.createRange();r.selectNodeContents($("iban"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selectat, apasă Ctrl+C"}
+  setTimeout(()=>b.textContent="Copiază IBAN-ul",2500);
+};
+</script>
+</body>
+</html>
